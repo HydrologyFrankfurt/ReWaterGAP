@@ -23,7 +23,7 @@
         
         "Karst_opt": true,
         "use_yearly_urban_area_ts":{"enable": true, 
-        "yearly_urban_area_path": "/home/home6/isimip/datasets/landuse/ISIMIP4a/urban_area"},
+        "yearly_urban_area_path": "/home/home6/isimip/datasets/landuse/ISIMIP4a/urban_area/"},
 
         "pet_method":{
           "priestley_taylor": true,
