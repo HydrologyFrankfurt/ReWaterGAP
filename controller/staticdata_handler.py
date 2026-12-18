@@ -21,6 +21,7 @@ import pandas as pd
 import watergap_logger as log
 import misc.cli_args as cli
 from controller import configuration_module as cm
+from termcolor import colored
 import glob
 
 
@@ -94,7 +95,7 @@ class StaticData:
         # =============================================================================
         # resevoir routing  (resevoir start month and demand are  dependent on forcing)
         # =============================================================================
-        forcing = cm.global_parameter_path.split("_")[-1].split(".")[0]
+        forcing = "_".join(cm.global_parameter_path.split("_")[-2:]).split(".")[0]
         res_routing_dir = f"reservoir_regulated_lake/reservoir_routing_{forcing}"
         res_routing_dir = Path(cm.static_land_data_path + res_routing_dir)
 
@@ -105,9 +106,13 @@ class StaticData:
  
         if not res_routing_dir.exists():
             print(
-                f"Error: Reservoir routing folder does not exist:\n"
+                f"Error: Reservoir routing folder does not the current forcing -> {forcing}:\n"
                 f"  {res_routing_dir}\n\n"
-                f"Please make sure this folder before exist running the program."
+                f"Please make sure this folder before exist running the program.\n" + 
+                
+                colored ("To create such folder please see the PDF ", "red") + 
+                colored("[Creating Reservoir Routing Input Files for a New Climate Forcing.pdf]", "green")+
+                 colored ( " in the misc folder", "red")
             )
             sys.exit(1)
     
