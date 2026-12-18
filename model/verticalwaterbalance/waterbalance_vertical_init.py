@@ -271,7 +271,6 @@ class VerticalWaterBalance:
         else:
             builtup_area_frac = self.builtup_area_frac
             
-        print( self.builtup_area_frac.sel(time=(str(sim_year)+"-01-01")))
         # =====================================================================
         # compute vertical waterbalance
         # =====================================================================
