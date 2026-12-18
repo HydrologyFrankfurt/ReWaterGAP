@@ -46,11 +46,11 @@
     },
     {
       "SimulationPeriod": {
-        "start": "2015-01-01",
-        "end": "2017-12-31",
+        "start": "1901-01-01",
+        "end": "2000-12-31",
         "reservoir_start_year": 1901,
         "reservoir_end_year": 2019,
-        "spinup_years": 0
+        "spinup_years": 5
       }
     },
     {
