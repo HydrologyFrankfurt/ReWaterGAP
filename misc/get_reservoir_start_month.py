@@ -14,6 +14,7 @@ from pathlib import Path
 def find_reservoir_start_month(monthly_mean, annual_mean, dry_start):
     """
     Find the starting month of the longest dry period for each grid cell.
+    See (DocumentationReservoirAlgorithm.docx) for detailed explanation.
 
     A month is considered dry when
 
@@ -120,28 +121,16 @@ def find_reservoir_start_month(monthly_mean, annual_mean, dry_start):
     return dry_start
 
 
-def save_start_month_netcdf(start_month, monthly_mean_file, output_dir="."):
+def save_start_month_netcdf(forcing_name, start_month, monthly_mean_file, output_dir="."):
     """
     Save start month result as NetCDF.
     
-    Output name depends on input dataset:
-        ERA5  -> startmonth_era5.nc
-        W5E5  -> startmonth_w5e5.nc
+    Output name depends on forcing_name:
+    gswp3_era5  -> startmonth_gswp3_era5.nc
+    gswp3_w5e5 -> startmonth_gswp3_w5e5.nc
     """
 
-    # Identify dataset type from filename
-    filename = monthly_mean_file.lower()
-
-    if "watergap_22e_era5" in filename:
-        dataset_name = "era5"
-    elif "watergap_22e_w5e5" in filename:
-        dataset_name = "w5e5"
-    else:
-        raise ValueError(
-            "Cannot identify dataset. Filename must contain 'era5' or 'w5e5'."
-        )
-
-    output_file = f"{output_dir}/watergap_22e_{dataset_name}_startmonth.nc"
+    output_file = f"{output_dir}/watergap_22e_{forcing_name}_startmonth.nc"
 
     # Open original file to get coordinates
     ds = xr.open_dataset(monthly_mean_file, decode_times=False)
@@ -181,14 +170,14 @@ def save_start_month_netcdf(start_month, monthly_mean_file, output_dir="."):
 # Change path to input file for respective forcing 
 # =============================================================================
 monthly_mean_inflow_path = Path(
-    "../static_input/reservoir_regulated_lake/reservoir_routing_era5/watergap_22e_era5_monthly_mean_inflow.nc4"
+    "../static_input/reservoir_regulated_lake/reservoir_routing_era5/watergap_22e_gswp3_era5_monthly_mean_inflow.nc4"
 )
 annual_mean_inflow_path = Path(
-    "../static_input/reservoir_regulated_lake/reservoir_routing_era5/watergap_22e_era5_mean_inflow.nc4"
+    "../static_input/reservoir_regulated_lake/reservoir_routing_era5/watergap_22e_gswp3_era5_mean_inflow.nc4"
 )
 
 # Output directory
-output_dir = Path("../static_input/reservoir_regulated_lake/reservoir_routing_era5/")
+output_dir = Path("../static_input/reservoir_regulated_lake/reservoir_routing_gswp3_era5/")
 
 # Check that both input files exist
 if monthly_mean_inflow_path.exists() and annual_mean_inflow_path.exists():
@@ -211,7 +200,7 @@ if monthly_mean_inflow_path.exists() and annual_mean_inflow_path.exists():
         monthly_mean, annual_mean, dry_start
     )
 
-    save_start_month_netcdf(
+    save_start_month_netcdf("gswp3_era5",
         start_month,
         str(monthly_mean_inflow_path),
         output_dir=str(output_dir)
