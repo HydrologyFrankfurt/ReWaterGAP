@@ -45,6 +45,13 @@ class CalibrateStations:
 
         """
         for key, value in obj.items():
+            # Skip modified_priestley_taylor entirely (all its options stay as-is)
+            if key == "modified_priestley_taylor":
+                continue
+            # Only set enable = True; leave yearly_urban_area_path untouched
+            if key == "use_yearly_urban_area_ts":
+                value["enable"] = True
+                continue
             if isinstance(value, dict):
                 self.update_config_values(value)
             else:
@@ -53,8 +60,7 @@ class CalibrateStations:
                     or "reservoir_start_year" in key or "reservoir_end_year"in key\
                     or "spinup_years" in key or "daily" in key or "run_basin" in key\
                     or "path_to_stations_file" in key or "path_to_observed_discharge" in key\
-                    or 'calib_forcing' in key or "priestley_taylor" in key or "Karst_opt" in key\
-                    or "use_yearly_urban_area_ts" in key :
+                    or 'calib_forcing' in key or "priestley_taylor" in key or "Karst_opt" in key:
 
                     pass
                 elif "ant" in key or "subtract_use" in key or "res_opt" in key\
