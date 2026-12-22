@@ -55,8 +55,8 @@ def generate_river_dis_calib(df):
 
     """
     # prefered  calibration period
-    start = 1981
-    end = 2010
+    start = 1991
+    end = 2020
     data_dis = []
     years = []
 
@@ -80,15 +80,15 @@ def generate_river_dis_calib(df):
         # data has complete 30 years
         pass
     else:
-        # go back to 1979 as start year
-        for i in range(1979, start):
+        # go back to 1989 as start year
+        for i in range(1989, start):
             insert_value_at_start(i)
             if len(data_dis) == 30:
                 # data has complete 30 years
                 break
 
-    # extent the years after 2010
-    for i in range(end, 2019):
+    # extent the years after 2020
+    for i in range(end, 2026):
         if len(data_dis) != 30:
             add_next_value(i)
         else:
@@ -100,8 +100,8 @@ def generate_river_dis_calib(df):
         # data has complete 30 years
         pass
     else:
-        # go back year by year starting from 1978 until 1901 as start year
-        for i in range(1978, 1900, -1):
+        # go back year by year starting from 1988 until 1901 as start year
+        for i in range(1988, 1900, -1):
             insert_value_at_start(i)
             if len(data_dis) == 30:
                 # data has complete 30 years
