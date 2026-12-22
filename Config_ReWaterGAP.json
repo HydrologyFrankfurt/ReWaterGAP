@@ -68,7 +68,7 @@
       "CalibrateWaterGAP": {
         "run_calib": false,
         "calib_forcing": "gswp3-era5",
-        "path_to_observed_discharge": "../test_wateruse/json_annual/"
+        "path_to_observed_discharge": "/home/home9/ReWaterGAP_data/ISIMIP4a_test_data/Streamflow_data_extension/all_updated_2026/annual/"
       }
     }
   ],
