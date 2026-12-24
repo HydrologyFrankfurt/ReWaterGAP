@@ -36,7 +36,7 @@ class OptimizationState:
         self.threshold_cs1 = 0.01
         self.threshold_cs2 = 0.1
         self.calibration_status = 0
-        self.initialize_static = sd.StaticData(cm.run_calib)
+        self.initialize_static = sd.StaticData(cm.run_calib, cm.run_karst, cm.yearly_urban_area)
         self.start_year = int(cm.start.split("-")[0])
         self.end_year = int(cm.end.split("-")[0])
         self.obs_dis = 0
