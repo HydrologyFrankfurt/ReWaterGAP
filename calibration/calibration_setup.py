@@ -232,16 +232,16 @@ class SetupCalibration:
         config_file['RuntimeOptions'][2]["SimulationPeriod"]["end"] = station_end_year
         config_file['RuntimeOptions'][4]["SimulationExtent"]["run_basin"] = True
         config_file['RuntimeOptions'][5]["CalibrateWaterGAP"]["run_calib"] = True
-        config_file['OutputVariable'][2]["LateralWaterBalanceFluxes"]["streamflow"] = True
-        config_file['OutputVariable'][2]["LateralWaterBalanceFluxes"]["pot_cell_runoff"] = True
-        config_file['OutputVariable'][2]["LateralWaterBalanceFluxes"]\
+        config_file['OutputVariable'][3]["LateralWaterBalanceFluxes"]["streamflow"] = True
+        config_file['OutputVariable'][3]["LateralWaterBalanceFluxes"]["pot_cell_runoff"] = True
+        config_file['OutputVariable'][3]["LateralWaterBalanceFluxes"]\
             ["actual_net_abstr_groundwater"] = False
-        config_file['OutputVariable'][2]["LateralWaterBalanceFluxes"]\
+        config_file['OutputVariable'][3]["LateralWaterBalanceFluxes"]\
             ["actual_net_abstr_surfacewater"] = False
         config_file['RuntimeOptions'][0]['SimulationOption']\
             ['Demand_satisfaction_opts']['neighbouring_cell'] = False
 
-        config_file['OutputVariable'][1]["VerticalWaterBalanceStorages"]\
+        config_file['OutputVariable'][2]["VerticalWaterBalanceStorages"]\
             ["maximum_soil_moisture"] = False
             
         
