@@ -28,7 +28,7 @@ class SetupCalibration:
     """Set up WaterGAP calibration."""
 
     def __init__(self):
-        self.initialize_static = sd.StaticData(cm.run_calib)
+        self.initialize_static = sd.StaticData(cm.run_calib, cm.run_karst, cm.yearly_urban_area)
         self.start_year = int(cm.start.split("-")[0])
         self.end_year = int(cm.end.split("-")[0])
         self.config_path = './Config_ReWaterGAP.json'
